@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-description: Use when an agent must report what it did and what is verified — before claiming done, before opening a PR, or when the next person needs to trust the result
+description: Use when an audit or handoff needs a claim-by-claim evidence ledger with verification status, or when that ledger is explicitly requested
 ---
 
 # Show Me Your Work

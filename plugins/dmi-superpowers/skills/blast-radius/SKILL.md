@@ -34,5 +34,6 @@ Step 4 is usually one small script that imports the same library the app ships a
 - What the change does, including the part not obvious in the diff.
 - The one fact it is safe because of, with the step honesty level reached and the proof.
 - Confirmed risks (each with how it breaks, likelihood, cost, how to check).
+- For each confirmed compatibility break, recommend the concrete change that preserves the existing contract or migrates the affected consumers. Name the field, interface, or behavior to preserve or migrate.
 - Cleared risks, and why.
 - The cheapest repro that catches the real bug.

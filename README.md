@@ -6,7 +6,7 @@ Contributions are welcome. See [AGENTS.md](AGENTS.md) for what belongs here and 
 
 ## What It Is
 
-`dmi_superpowers` packages 40 skills that guide coding agents through a disciplined workflow:
+`dmi_superpowers` packages 39 skills that guide coding agents through a disciplined workflow:
 
 **brainstorm → PRD → grill-with-docs → TSP → grill → TDD → review → finish**
 
@@ -77,12 +77,11 @@ review on every production path.
 | `interrogate` | Adversarial review — break-list, independent reviewers, run-proven findings |
 | `benchmark-checklist` | Performance claims — baseline, treatment, spread, limiter |
 | `blast-radius` | What a change could break — one safety fact, proven by running |
-| `verify-this` | Falsifiable claim — baseline, treatment, VERIFIED / NOT VERIFIED / INCONCLUSIVE |
+| `verify-this` | Falsifiable behavior claim — baseline, treatment, VERIFIED / NOT VERIFIED / INCONCLUSIVE |
 | `attack-the-premise` | When fixes fail the same gate — write and test the premise before fixing |
 | `show-me-your-work` | Report work with a claim ledger — evidence per claim, unverified labeled |
 | `create-verification-skill` | Codify an end-to-end check as a permanent, re-runnable skill |
 | `guard-the-context-window` | Context discipline — route bulk to subagents, keep summaries in the main thread |
-| `explain-the-number` | Before trusting/reporting a number — name the limiter, rule out what it could be measuring |
 | `recall` | Session-start recall — reconstruct recent working context and return a tight capsule |
 
 ### Utility / mode skills

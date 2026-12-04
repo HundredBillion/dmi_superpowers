@@ -1,6 +1,6 @@
 ---
 name: verify-this
-description: Use when a specific claim needs proof — "did this fix it", "prove it works", "is this actually fast", "did the fix hold across the whole path"
+description: Use when a specific functional behavior or fix needs proof, such as a regression that should now pass or a workflow that should work end to end
 ---
 
 # Verify This
@@ -8,6 +8,8 @@ description: Use when a specific claim needs proof — "did this fix it", "prove
 ## Overview
 
 Verification is not a recap. It proves or disproves a specific claim with repeatable evidence and returns one of three verdicts. If you cannot restate the claim falsifiably, the claim is not ready to verify.
+
+Use `benchmark-checklist` for claims about speed, latency, throughput, or memory consumption.
 
 ## Workflow
 
@@ -23,8 +25,6 @@ Verification is not a recap. It proves or disproves a specific claim with repeat
 - Code behavior: focused unit or integration test, or a minimal repro script.
 - CLI/TUI behavior: terminal transcript or demo recording.
 - API behavior: local HTTP/RPC request and response diff.
-- Performance: same-machine baseline and treatment timings.
-- Memory: heap snapshots before and after the suspected operation.
 
 ## What to Hand Back
 
