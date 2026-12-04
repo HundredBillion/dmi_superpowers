@@ -6,7 +6,7 @@ Contributions are welcome. See [AGENTS.md](AGENTS.md) for what belongs here and 
 
 ## What It Is
 
-`dmi_superpowers` packages 30 skills that guide coding agents through a disciplined workflow:
+`dmi_superpowers` packages 39 skills that guide coding agents through a disciplined workflow:
 
 **brainstorm → PRD → grill-with-docs → TSP → grill → TDD → review → finish**
 
@@ -15,7 +15,7 @@ change uses a short approved design in chat, and architectural work follows the
 full document workflow. Implementation keeps behavioral tests, verification, and
 review on every production path.
 
-## The 30 Skills
+## The 40 Skills
 
 ### Kept from superpowers (core workflow)
 
@@ -69,6 +69,20 @@ review on every production path.
 | `source-grounded-development` | Ground version-sensitive decisions in official sources |
 | `migrating-safely` | Plan expand–migrate–contract changes with rollback gates |
 | `property-based-testing` | Test domain-wide properties with generators and shrinking |
+
+### Added from pstack (engineering discipline)
+
+| Skill | Purpose |
+|---|---|
+| `interrogate` | Adversarial review — break-list, independent reviewers, run-proven findings |
+| `benchmark-checklist` | Performance claims — baseline, treatment, spread, limiter |
+| `blast-radius` | What a change could break — one safety fact, proven by running |
+| `verify-this` | Falsifiable behavior claim — baseline, treatment, VERIFIED / NOT VERIFIED / INCONCLUSIVE |
+| `attack-the-premise` | When fixes fail the same gate — write and test the premise before fixing |
+| `show-me-your-work` | Report work with a claim ledger — evidence per claim, unverified labeled |
+| `create-verification-skill` | Codify an end-to-end check as a permanent, re-runnable skill |
+| `guard-the-context-window` | Context discipline — route bulk to subagents, keep summaries in the main thread |
+| `recall` | Session-start recall — reconstruct recent working context and return a tight capsule |
 
 ### Utility / mode skills
 
