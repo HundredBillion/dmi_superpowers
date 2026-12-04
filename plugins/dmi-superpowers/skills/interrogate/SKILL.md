@@ -7,7 +7,7 @@ description: Use when a change needs a hard adversarial review before merge — 
 
 ## Overview
 
-Fresh eyes do not find what the author already stopped looking for. This skill runs an adversarial review: enumerate what would falsify the work, dispatch independent reviewers (or self-review in a fresh context if subagents are unavailable), require findings to be proven by a run, and hand back a disagreement table instead of a verdict.
+Fresh eyes do not find what the author already stopped looking for. This skill runs an adversarial review: enumerate what would falsify the work, dispatch independent reviewers (or self-review in a fresh context if subagents are unavailable), prove each finding by a run where one is possible and by a source trace where it is not, and hand back a disagreement table instead of a verdict.
 
 ## The Break-List
 
@@ -27,20 +27,20 @@ Dispatch one independent reviewer per break-list item (or per risk cluster). Whe
 Each reviewer:
 
 1. Holds only the diff, the break-list item, and the surrounding code.
-2. Tries to refute the item by running the real code (a script, a test, a command that fails loudly if it is wrong).
-3. Reports exactly one of: `PROVEN` (with the run and the failure it surfaced), `CLEARED` (with how), or `UNKNOWABLE` (with what is missing).
+2. Tries to refute the item by running the real code (a script, a test, a command that fails loudly if it is wrong). When nothing can be run (no toolchain, credentials, or environment), traces the failure through the source instead.
+3. Reports exactly one of: `PROVEN` (with the run and the failure it surfaced), `TRACED` (with the exact path through the code that fails, and the command that would confirm it), `CLEARED` (with how), or `UNKNOWABLE` (with what is missing).
 
-**A finding that is not run-proven is not a finding.** A plausible-looking bug that no run confirmed is a hypothesis, and it is labeled as one.
+**How a defect was proven is a label, not a filter.** A defect demonstrated by a run or by a concrete source trace is a finding; report it at its real severity and say which proof it has. Never demote a traced defect to a hypothesis because it could not be run. A plausible-looking bug with neither a run nor a trace is a hypothesis, and it is labeled as one.
 
 ## Hand-Back
 
 | Break-list item | Verdict | Proof / reason |
 | --- | --- | --- |
-| ... | PROVEN / CLEARED / UNKNOWABLE | run output or stated reason |
+| ... | PROVEN / TRACED / CLEARED / UNKNOWABLE | run output, source trace, or stated reason |
 
 Then:
 
-- the findings (only run-proven ones), ordered by severity,
+- the findings (`PROVEN` and `TRACED`), ordered by severity, each labeled run-proven or source-traced,
 - the unproven hypotheses, labeled as unproven,
 - the disagreement table if multiple reviewers disagreed,
 - what to re-run before merging.
