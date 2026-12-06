@@ -5,6 +5,9 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
+# shellcheck source=hooks/boot-mode
+. "${SCRIPT_DIR}/boot-mode"
+
 # Tight boot message. The full 'using-superpowers' skill (flowchart, red-flag
 # table, cross-platform notes) is already in the skill listing and loadable via
 # the Skill tool, so we inject only the load-bearing rule here instead of the
@@ -29,6 +32,14 @@ escape_for_json() {
     s="${s//$'\t'/\\t}"
     printf '%s' "$s"
 }
+
+# On-demand mode: inject only the short "inactive" notice. It re-fires on every
+# startup/clear/compact, so the don't-self-invoke rule survives compaction, while
+# /superpowers <task> is what loads the full workflow.
+if boot_is_on_demand; then
+    escape_for_json "$(cat "${SCRIPT_DIR}/on-demand-notice.txt")" | "${SCRIPT_DIR}/emit-context" SessionStart
+    exit 0
+fi
 
 using_superpowers_escaped=$(escape_for_json "$using_superpowers_content")
 session_context="<EXTREMELY_IMPORTANT>\nYou have dmi-superpowers skills.\n\n${using_superpowers_escaped}\n</EXTREMELY_IMPORTANT>"

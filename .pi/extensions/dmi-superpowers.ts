@@ -10,6 +10,7 @@ const extensionDir = dirname(fileURLToPath(import.meta.url));
 const packageRoot = resolve(extensionDir, "../..");
 const skillsDir = resolve(packageRoot, "skills");
 const bootstrapSkillPath = resolve(skillsDir, "using-superpowers", "SKILL.md");
+const onDemandNoticePath = resolve(packageRoot, "hooks", "on-demand-notice.txt");
 
 let cachedBootstrap: string | null | undefined;
 
@@ -60,6 +61,18 @@ function getBootstrapContent(): string | null {
 	if (cachedBootstrap !== undefined) return cachedBootstrap;
 
 	try {
+		// On-demand mode: inject only the short "inactive" notice shared with the
+		// shell hooks; the human opts in with /skill:superpowers <task>.
+		if (process.env.DMI_SUPERPOWERS_BOOT === "on-demand") {
+			const notice = readFileSync(onDemandNoticePath, "utf8").trim();
+			cachedBootstrap = `${EXTREMELY_IMPORTANT_MARKER}
+${BOOTSTRAP_MARKER}
+
+${notice}
+</EXTREMELY_IMPORTANT>`;
+			return cachedBootstrap;
+		}
+
 		const skillContent = readFileSync(bootstrapSkillPath, "utf8");
 		const body = stripFrontmatter(skillContent);
 		cachedBootstrap = `${EXTREMELY_IMPORTANT_MARKER}

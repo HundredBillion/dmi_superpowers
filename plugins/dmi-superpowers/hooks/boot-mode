@@ -1,0 +1,13 @@
+# shellcheck shell=bash
+# Sourced by session-start and session-start-codex; not run on its own.
+#
+# DMI_SUPERPOWERS_BOOT decides when the skill rules enter a session:
+#   always     (default) inject the using-superpowers rules at every session start
+#   on-demand  inject only hooks/on-demand-notice.txt; the rules load when the user types /superpowers <task>
+#
+# Returns 0 (true) when the session-start hooks should inject the notice instead of the rules.
+# Exact match only, the same rule the OpenCode and Pi loaders use. Any other value,
+# including a typo, keeps the default: a mistake leaves the plugin on, never silently off.
+boot_is_on_demand() {
+    [ "${DMI_SUPERPOWERS_BOOT:-always}" = "on-demand" ]
+}

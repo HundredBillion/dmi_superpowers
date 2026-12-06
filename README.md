@@ -6,7 +6,7 @@ Contributions are welcome. See [AGENTS.md](AGENTS.md) for what belongs here and 
 
 ## What It Is
 
-`dmi_superpowers` packages 39 skills that guide coding agents through a disciplined workflow:
+`dmi_superpowers` packages 40 skills that guide coding agents through a disciplined workflow:
 
 **brainstorm → PRD → grill-with-docs → TSP → grill → TDD → review → finish**
 
@@ -33,6 +33,7 @@ review on every production path.
 | `creating-a-pull-request` | PR title/body for non-developer + developer audiences |
 | `subagent-driven-development` | Fresh implementers with task-scoped spec and quality review |
 | `using-superpowers` | Introduction to the skills system |
+| `superpowers` | Opt one task into the workflow by typing `/superpowers <task>` |
 | `writing-skills` | Create new skills following best practices |
 
 ### TDD-swapped (superpowers TDD replaced with tdd skill)
@@ -180,6 +181,43 @@ For local development:
 ```bash
 pi -e /path/to/dmi_superpowers
 ```
+
+### Use it only when you ask
+
+By default the plugin loads its skill rules at the start of every session, so the
+agent checks for an applicable skill before every response. To keep the plugin
+installed but quiet until you ask for it, set this environment variable for your
+agent, for example in your shell profile or in the `env` block of
+`~/.claude/settings.json`:
+
+```bash
+export DMI_SUPERPOWERS_BOOT=on-demand
+```
+
+Then start a task with the workflow by typing:
+
+```text
+/superpowers add a --dry-run flag to the deploy script
+```
+
+The skill loads `using-superpowers` and starts the matching process skill for that
+task. Until you type it, each session starts with a one-line notice telling the
+agent not to use the plugin's skills on its own. Once you type it, the workflow
+stays on for the rest of the conversation. After compaction the notice tells the
+agent to keep following it, provided the compacted summary still shows that you
+opted in; if the agent stops using skills, type the command again. `/clear` starts a fresh conversation,
+so type `/superpowers` again after it. Unset the variable, or set it to `always`,
+to restore the default.
+
+How each harness supports on-demand mode:
+
+| Harness | On-demand mode | How to opt in |
+|---|---|---|
+| Claude Code, Cursor | Supported | `/superpowers <task>` |
+| Codex | Supported, but the agent could still pick the skill itself; only the notice discourages it | `$superpowers <task>` |
+| OpenCode | Supported | Invoke the `superpowers` skill with your task |
+| Pi | Supported | `/skill:superpowers <task>` |
+| Gemini, Kimi | Not supported: they load the rules from static config, so the plugin stays always-on | — |
 
 ## The Workflow
 

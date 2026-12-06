@@ -21,6 +21,7 @@ function run(extraEnv) {
   delete env.CLAUDE_PLUGIN_ROOT;
   delete env.CURSOR_PLUGIN_ROOT;
   delete env.COPILOT_CLI;
+  delete env.DMI_SUPERPOWERS_BOOT; // a developer's own on-demand setting must not change the result
   Object.assign(env, extraEnv);
   const out = execFileSync('bash', [SCRIPT], { input: '', env, encoding: 'utf8' });
   const json = JSON.parse(out); // throws (fails the test) if the hook emits invalid JSON
@@ -61,5 +62,33 @@ for (const [label, extraEnv] of [
     assert.match(ctx, re, `[${label}] boot message keeps invariant ${re}`);
   }
 }
+
+// On-demand mode (DMI_SUPERPOWERS_BOOT=on-demand): both hooks swap the rules for the
+// short "inactive" notice, so the rules enter a session only through /superpowers <task>.
+const fs = require('fs');
+const NOTICE = fs.readFileSync(path.join(__dirname, 'on-demand-notice.txt'), 'utf8').trim();
+const rawRun = (script, extraEnv) => {
+  const env = { ...process.env, CLAUDE_PLUGIN_ROOT: PLUGIN_ROOT };
+  delete env.DMI_SUPERPOWERS_BOOT;
+  Object.assign(env, extraEnv);
+  const out = execFileSync('bash', [path.join(__dirname, script)], { input: '', env, encoding: 'utf8' });
+  const json = JSON.parse(out); // every mode must still emit valid JSON
+  return json.hookSpecificOutput?.additionalContext ?? json.additional_context ?? json.additionalContext ?? '';
+};
+for (const script of ['session-start', 'session-start-codex']) {
+  assert.match(rawRun(script, {}), /1%/, `[${script}] unset: injects the rules (default unchanged)`);
+  assert.match(rawRun(script, { DMI_SUPERPOWERS_BOOT: 'always' }), /1%/, `[${script}] always: injects the rules`);
+  assert.match(rawRun(script, { DMI_SUPERPOWERS_BOOT: 'garbage' }), /1%/, `[${script}] unknown value: falls back to always`);
+  const onDemand = rawRun(script, { DMI_SUPERPOWERS_BOOT: 'on-demand' });
+  assert.equal(onDemand, NOTICE, `[${script}] on-demand: injects exactly the inactive notice`);
+  assert.doesNotMatch(onDemand, /1%/, `[${script}] on-demand: does not inject the rules`);
+}
+
+// The /superpowers skill must only run when typed, and must hand off to using-superpowers.
+const sp = fs.readFileSync(path.join(PLUGIN_ROOT, 'skills', 'superpowers', 'SKILL.md'), 'utf8');
+assert.match(sp, /^name: superpowers$/m, 'superpowers skill is named superpowers');
+assert.match(sp, /^disable-model-invocation: true$/m, 'superpowers skill runs only when the user types it');
+assert.match(sp, /\$ARGUMENTS/, 'superpowers skill receives the typed task');
+assert.match(sp, /dmi-superpowers:using-superpowers/, 'superpowers skill loads using-superpowers');
 
 console.log('session-start boot injection: all invariants present, all 3 platform branches valid, size within budget.');
