@@ -63,6 +63,16 @@ export const SuperpowersPlugin = async ({ client, directory }) => {
     // Return cached result on subsequent calls
     if (_bootstrapCache !== undefined) return _bootstrapCache;
 
+    // On-demand mode: inject only the short "inactive" notice shared with the
+    // shell hooks (hooks/on-demand-notice.txt); /superpowers <task> loads the rules.
+    if (process.env.DMI_SUPERPOWERS_BOOT === 'on-demand') {
+      const noticePath = path.resolve(__dirname, '../../hooks/on-demand-notice.txt');
+      _bootstrapCache = fs.existsSync(noticePath)
+        ? `<EXTREMELY_IMPORTANT>\n${fs.readFileSync(noticePath, 'utf8').trim()}\n</EXTREMELY_IMPORTANT>`
+        : null;
+      return _bootstrapCache;
+    }
+
     // Try to load using-superpowers skill
     const skillPath = path.join(superpowersSkillsDir, 'using-superpowers', 'SKILL.md');
     if (!fs.existsSync(skillPath)) {

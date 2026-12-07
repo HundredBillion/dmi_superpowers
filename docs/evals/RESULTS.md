@@ -41,3 +41,10 @@ fix, not a re-baselining of the original.
 These scenarios require dispatching a real RED-phase subagent, which the eval
 sandbox blocked; both full and trimmed were affected identically, so parity
 holds. Not a trim regression.
+
+## On-demand mode (`DMI_SUPERPOWERS_BOOT=on-demand`, `/superpowers`)
+
+Live four-arm run, 5 per cell: without the command no skill was used (30/30);
+`/superpowers` loaded `using-superpowers` and the right process skill before any
+edit in 15/15; the always-on default used a skill in 10/15. Details in
+[superpowers-on-demand/README.md](superpowers-on-demand/README.md).
