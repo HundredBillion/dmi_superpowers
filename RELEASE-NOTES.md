@@ -1,6 +1,41 @@
 # dmi_superpowers Release Notes
 
-## v0.8.3 (unreleased)
+## v0.9.0 (2026-12-07)
+
+### On-demand mode and `/superpowers`
+
+- Set `DMI_SUPERPOWERS_BOOT=on-demand` to keep the plugin installed but quiet. Each
+  session starts with a one-line notice instead of the `using-superpowers` rules, and
+  the agent uses no plugin skill until you type `/superpowers <task>`. The new
+  `superpowers` skill then loads the full workflow for the rest of the conversation.
+  Leaving the variable unset, or setting it to any other value, keeps the always-on
+  default.
+- Supported in Claude Code, Cursor, OpenCode, and Pi; Codex supports it with
+  `$superpowers <task>`, but only the notice stops the agent from choosing the skill
+  itself. Gemini and Kimi load their rules from static config and stay always-on.
+- Live evaluation, 60 runs: no skill used without the command (30/30), and
+  `/superpowers` started the right process skill before any edit (15/15). See the
+  [evaluation record](docs/evals/superpowers-on-demand/README.md).
+
+### Nine engineering-discipline skills
+
+- Adds `attack-the-premise`, `benchmark-checklist`, `blast-radius`,
+  `create-verification-skill`, `guard-the-context-window`, `interrogate`, `recall`,
+  `show-me-your-work`, and `verify-this`, ported from pstack and adapted to
+  cross-harness wording. The collection now has 40 skills.
+- `interrogate` reports a defect traced through the source as a `TRACED` finding
+  instead of demoting it to a hypothesis when the reviewer cannot run the code.
+  Of the nine, only this change was evaluated (PR #43); the others are not yet
+  evaluated.
+
+### `writing-plans`
+
+- Self-review adds a verification-task check: a task that compares docs or specs to
+  code must start from where the rules are enforced and send at least one input built
+  to fail. The QA gate sent such inputs in 5/5 amended runs against 2/5 baseline; see
+  the [evaluation record](docs/evals/writing-plans-verification-tasks/README.md).
+
+## v0.8.3 (2026-10-27)
 
 - Codex installs a clean runtime bundle through a dedicated marketplace manifest.
   Git metadata from the marketplace checkout is outside the installed package,
